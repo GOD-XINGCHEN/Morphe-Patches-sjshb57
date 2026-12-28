@@ -1,3 +1,9 @@
+## [1.17.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.1-dev.1...v1.17.0-dev.1) (2026-12-28)
+
+### ✨ New Features
+
+* **百度地图:** 新增我的页面数字资产卡片隐藏补丁 ([e6c8c5d](https://github.com/sjshb57/Morphe-Patches/commit/e6c8c5db686bc3fe7f160f4a5939293a886ee0e2))
+
 ## [1.16.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.0...v1.16.1-dev.1) (2026-12-28)
 
 ### 🐛 Bug Fixes

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.16.1-dev.1** (`dev`) · **182 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.17.0-dev.1** (`dev`) · **183 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -245,6 +245,7 @@
 | **Hide Mine Contribution** | Hides the public contribution card on the Mine page. |
 | **Hide Mine Customer Service** | Hides the customer service card on the Mine page. |
 | **Hide Mine Daily Rewards** | Hides the daily rewards card on the Mine page. |
+| **Hide Mine Digital Assets** | Hides the digital assets card with promotions, voice packs, and car logos on the Mine page. |
 | **Hide Mine Finance** | Hides the finance and vehicle recommendation card on the Mine page. |
 | **Hide Mine Footprint** | Hides the check-in button on the Mine page footprint card. |
 | **Hide Mine Level** | Hides all LV level badges on the Mine page. |
