@@ -1,3 +1,9 @@
+## [1.16.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.0...v1.16.1-dev.1) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* **百度地图:** 修复 Talos 更新后我的页面卡片隐藏失效的问题 ([65727fb](https://github.com/sjshb57/Morphe-Patches/commit/65727fb01e42d77e38f17d1d713f72987f5d64a6))
+
 ## [1.16.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.15.0...v1.16.0) (2026-12-26)
 
 ### ✨ New Features
