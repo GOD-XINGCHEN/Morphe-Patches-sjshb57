@@ -1,3 +1,9 @@
+## [1.17.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.17.0-dev.1...v1.17.0-dev.2) (2026-12-28)
+
+### ✨ New Features
+
+* **百度贴吧:** 适配 23.0.1.0 并新增 56 项补丁 ([871a5b6](https://github.com/sjshb57/Morphe-Patches/commit/871a5b607279d45f2fc6cc2d669a31668528ffa1))
+
 ## [1.17.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.1-dev.1...v1.17.0-dev.1) (2026-12-28)
 
 ### ✨ New Features
