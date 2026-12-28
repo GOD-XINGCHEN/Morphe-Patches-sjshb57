@@ -28,7 +28,7 @@ public final class TalosBundleAdapter {
     private static final long MAX_BUNDLE_BYTES = 4L * 1024L * 1024L;
     private static final char[] HEX = "0123456789abcdef".toCharArray();
     private static final Set<String> KNOWN_IDS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
-        "banner", "goldCoin", "dxmFinance", "gold", "voice", "oldVoice",
+        "banner", "digitalAssets", "goldCoin", "dxmFinance", "gold", "voice", "oldVoice",
         "car", "carLogo", "sport", "contribution", "userOperation", "customService"
     )));
 
