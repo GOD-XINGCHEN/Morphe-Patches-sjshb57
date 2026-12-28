@@ -224,20 +224,22 @@ public final class TalosBundleAdapter {
         int nestedComputedIdx = source.indexOf(computedKey, insertPos);
         if (nestedComputedIdx >= 0 && nestedComputedIdx < createdIdx) return source;
 
-        String tplSrc = "s-for=\"cardName in cardList\"";
+        String tplPrefix = "s-for=\"cardName in ";
         String cmpSrc = "for:{item:\"cardName\",value:{type:4,paths:[{type:1,value:\"cardList\"}]}}";
-        int tplIdx = uniqueIndex(source, tplSrc);
-        int cmpIdx = uniqueIndex(source, cmpSrc);
-
-        String targetSrc;
-        String targetDst;
-        if (tplIdx >= 0 && cmpIdx < 0) {
-            targetSrc = tplSrc;
-            targetDst = "s-for=\"cardName in " + COMPUTED_PROP + "\"";
-        } else if (cmpIdx >= 0 && tplIdx < 0) {
-            targetSrc = cmpSrc;
-            targetDst = "for:{item:\"cardName\",value:{type:4,paths:[{type:1,value:\"" + COMPUTED_PROP + "\"}]}}";
-        } else {
+        String listName = "cardList";
+        String targetSrc = cmpSrc;
+        int tplIdx = source.indexOf(tplPrefix);
+        if (tplIdx >= 0) {
+            if (source.indexOf(tplPrefix, tplIdx + 1) >= 0 || source.contains(cmpSrc)) return source;
+            if (source.startsWith("showCardList", tplIdx + tplPrefix.length())) {
+                int showIdx = source.indexOf("showCardList:function(", insertPos);
+                if (showIdx < 0 || showIdx >= createdIdx) return source;
+                listName = "showCardList";
+            }
+            targetSrc = tplPrefix + listName;
+            if (!source.startsWith(targetSrc + "\"", tplIdx)
+                    && !source.startsWith(targetSrc + " trackBy cardName\"", tplIdx)) return source;
+        } else if (uniqueIndex(source, cmpSrc) < 0) {
             return source;
         }
 
@@ -249,7 +251,7 @@ public final class TalosBundleAdapter {
         jsArray.append(']');
 
         String computed = COMPUTED_PROP
-                + ":function(){var a=this.data.get('cardList');"
+                + ":function(){var a=this.data.get('" + listName + "');"
                 + "return Array.isArray(a)?a.filter(function(x){return "
                 + jsArray + ".indexOf(x)<0;}):[];}";
         if (source.charAt(insertPos) != '}') {
@@ -257,7 +259,7 @@ public final class TalosBundleAdapter {
         }
 
         String withComputed = source.substring(0, insertPos) + computed + source.substring(insertPos);
-        return withComputed.replace(targetSrc, targetDst);
+        return withComputed.replace(targetSrc, targetSrc.replace(listName, COMPUTED_PROP));
     }
 
     private static String filterFeatures(String source, Set<String> hiddenFeatures) {
