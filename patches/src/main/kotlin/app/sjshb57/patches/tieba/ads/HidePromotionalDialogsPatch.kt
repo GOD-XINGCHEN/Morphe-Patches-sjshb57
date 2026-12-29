@@ -8,6 +8,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
+import app.sjshb57.patches.tieba.tiebaExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -21,7 +22,8 @@ val hidePromotionalDialogsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Ads")
-    extendWith("extensions/tieba.mpe")
+
+    dependsOn(tiebaExtensionPatch)
 
     execute {
         val data = "Lcom/baidu/tbadk/data/DialogStrategiesData;"

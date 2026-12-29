@@ -9,6 +9,7 @@ import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.tiebaExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -24,7 +25,8 @@ val copyVideoLinkPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Player")
-    extendWith("extensions/tieba.mpe")
+
+    dependsOn(tiebaExtensionPatch)
 
     execute {
         val controller = classDefByStrings("videoData.thread_id").single { candidate ->

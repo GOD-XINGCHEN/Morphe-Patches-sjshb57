@@ -13,6 +13,7 @@ import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.readsObject
 import app.sjshb57.patches.tieba.referenceIndex
+import app.sjshb57.patches.tieba.tiebaExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21s
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -27,7 +28,8 @@ val hidePostProductCardsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Posts")
-    extendWith("extensions/tieba.mpe")
+
+    dependsOn(tiebaExtensionPatch)
 
     execute {
         val holder = "Lcom/baidu/tieba/pb/pb/main/PbFirstFloorViewHolder;"

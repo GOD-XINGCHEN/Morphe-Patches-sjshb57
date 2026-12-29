@@ -11,6 +11,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.referenceIndex
+import app.sjshb57.patches.tieba.tiebaExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -31,7 +32,8 @@ val saveOriginalImagesPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Images")
-    extendWith("extensions/tieba.mpe")
+
+    dependsOn(tiebaExtensionPatch)
 
     execute {
         val controller = classDefByStrings("c12173").single { candidate ->

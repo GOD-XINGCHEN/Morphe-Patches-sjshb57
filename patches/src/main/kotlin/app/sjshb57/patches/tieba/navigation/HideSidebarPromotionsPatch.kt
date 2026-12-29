@@ -6,6 +6,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.tiebaExtensionPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val SIDEBAR_DATA = "mainSidebar.getSidebarData"
@@ -19,7 +20,8 @@ val hideSidebarPromotionsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BAIDU_TIEBA)
     category("Navigation")
-    extendWith("extensions/tieba.mpe")
+
+    dependsOn(tiebaExtensionPatch)
 
     execute {
         val bridge = classDefByStrings(SIDEBAR_DATA).single()

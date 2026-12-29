@@ -16,6 +16,7 @@ import app.sjshb57.patches.shared.registerName
 import app.sjshb57.patches.tieba.calls
 import app.sjshb57.patches.tieba.hasString
 import app.sjshb57.patches.tieba.skipOptionalField
+import app.sjshb57.patches.tieba.tiebaExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
@@ -31,7 +32,7 @@ private const val COMMON = "Ltbclient/Profile/CommonFuncInfo;"
 private const val FILTER = "Lapp/sjshb57/extension/tieba/ProfileFilter;"
 
 private val profileZonesPatch = patch {
-    extendWith("extensions/tieba.mpe")
+    dependsOn(tiebaExtensionPatch)
 
     execute {
         val method = profileConverter("zone_info", PROFILE)

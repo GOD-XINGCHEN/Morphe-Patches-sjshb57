@@ -6,11 +6,12 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.tieba.hasString
+import app.sjshb57.patches.tieba.tiebaExtensionPatch
 
 private const val FILTER = "Lapp/sjshb57/extension/tieba/WebPromotionFilter;"
 
 internal val webPromotionsPatch = patch {
-    extendWith("extensions/tieba.mpe")
+    dependsOn(tiebaExtensionPatch)
 
     execute {
         val marker = "WebViewClient onPageFinished"
