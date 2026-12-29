@@ -1,3 +1,9 @@
+## [1.17.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.17.0-dev.2...v1.17.0-dev.3) (2026-12-29)
+
+### 🔧 Improvements
+
+* **百度贴吧:** 统一加载扩展并精简帖子应用下载卡片隐藏逻辑 ([ce73127](https://github.com/sjshb57/Morphe-Patches/commit/ce731272eb79f94695700c9f4d81451919904534))
+
 ## [1.17.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.17.0-dev.1...v1.17.0-dev.2) (2026-12-28)
 
 ### ✨ New Features
